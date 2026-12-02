@@ -20,19 +20,6 @@
             "type": "string",
             "title": "Title",
             "description": "Section title"
-        },
-        "description": {
-            "type": "string",
-            "format": "wysiwyg",
-            "options": {
-                "theme": "snow",
-                "modules": {
-                    "toolbar": [["bold", "italic", "underline", "strike"], [{"list": "bullet"}], ["link"]]
-                },
-                "formats": ["bold", "italic", "link", "underline", "strike", "list"]
-            },
-            "title": "Introduction",
-            "description": "Section introduction text"
         }
     },
     "required": ["level", "title"]
