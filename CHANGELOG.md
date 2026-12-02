@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- The built-in `Section` bloc schema is a heading: `level` and `title`. It no longer carries the `description` text, and its Markdown mapping follows.
+
 ## [1.0.3] - 2026-11-12
 
 ### Added
