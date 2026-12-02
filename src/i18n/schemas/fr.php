@@ -349,12 +349,6 @@ return [
     'Section title' => [
         'message' => 'Titre de la section',
     ],
-    'Introduction' => [
-        'message' => 'Introduction',
-    ],
-    'Section introduction text' => [
-        'message' => 'Texte d\'introduction de la section',
-    ],
 
     'Video name' => [
         'message' => 'Nom de la vidéo',
