@@ -53,8 +53,8 @@
         "codeception/module-asserts": "^3.3",
         "codeception/module-db": "^3.2",
         "httpsoft/http-message": "^1.1",
-        "vlucas/phpdotenv": "^5.7",
-        "yiisoft/di": "^1.4",
+        "vlucas/phpdotenv": "^5.8",
+        "yiisoft/di": "^1.5",
         "yiisoft/event-dispatcher": "^1.1",
         "yiisoft/factory": "^1.3",
         "yiisoft/test-support": "^3.2"
