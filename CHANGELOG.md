@@ -4,8 +4,6 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [1.1.1] - 2026-12-03
-
 ### Added
 
 - A parameter may be given per language. `ParameterHelper::get()` takes an optional language id: it reads the name ending with a dot and that id in upper case (`SUMMARY.FR`) first, and falls back to the plain name. `llms.txt` and `llms-full.txt` read `PROJECT` / `NAME` and `PROJECT` / `SUMMARY` in the language of the root they serve.
