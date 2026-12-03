@@ -33,7 +33,7 @@ Bootstrap (`config/common/bootstrap.php:15-21`): `QueryExpressions::register($co
 | `Psr\Log\LoggerInterface` (optional) | `ImportService`, `ElasticMdService` |
 | `Services\FileService`, `MapperService`, `ImportService`, `ElasticMdService`, `XeoRefreshService`, `HandlerDescriptorFactory`, `Services\Xeo\*` | autowired, no definition in the package |
 
-Migrations: add `Blackcube\Dcore\Migrations` to `yiisoft/db-migration` `sourceNamespaces` and run `./yii migrate/up` (`docs/installation.md:29-45`). Parameters: `PROJECT` / `NAME` and `PROJECT` / `SUMMARY` rows in `parameters` feed `llms.txt`.
+Migrations: add `Blackcube\Dcore\Migrations` to `yiisoft/db-migration` `sourceNamespaces` and run `./yii migrate/up` (`docs/installation.md:29-45`). Parameters: `PROJECT` / `NAME` and `PROJECT` / `SUMMARY` rows in `parameters` feed `llms.txt`; a name ending with a dot and a language id in upper case (`SUMMARY.FR`) holds the value served in that language.
 
 ## Who uses what
 

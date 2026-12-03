@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- A parameter may be given per language. `ParameterHelper::get()` takes an optional language id: it reads the name ending with a dot and that id in upper case (`SUMMARY.FR`) first, and falls back to the plain name. `llms.txt` and `llms-full.txt` read `PROJECT` / `NAME` and `PROJECT` / `SUMMARY` in the language of the root they serve.
+
+### Fixed
+
+- In the markdown of a content, a title that holds a line break stays on its heading line, and its highlighted or underlined words come out as plain text.
+
 ## [1.1.0] - 2026-12-02
 
 ### Changed
