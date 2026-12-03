@@ -483,6 +483,7 @@ class ElasticMdService
     private function processTemplateLine(string $line, array $data): ?string
     {
         $removeLine = false;
+        $headingTemplate = preg_match('/^\s*(?:#+|\{#\w+\})\s+/', $line) === 1;
 
         $replacements = [];
         preg_match_all('/\{(\??)(\w+)(?::rich)?\}\s+OR\s+\{(\??)(\w+)(?::rich)?\}/', $line, $alternatives, PREG_SET_ORDER);
@@ -522,6 +523,9 @@ class ElasticMdService
 
         $processedLine = null;
         if ($removeLine === false) {
+            if ($headingTemplate === true) {
+                $line = preg_replace('/\s*\R\s*/u', ' ', $line);
+            }
             $processedLine = ContentHelper::cleanHeadingLine($line);
         }
 

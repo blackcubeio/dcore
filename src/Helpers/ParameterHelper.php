@@ -15,6 +15,9 @@ use Blackcube\Dcore\Models\Parameter;
 /**
  * Read access to the parameters by domain and name, loaded once and kept in memory.
  *
+ * A parameter may be given per language: the name then ends with a dot and the language id in upper case
+ * (`SUMMARY.FR`). Asked with a language, the helper reads that name first and falls back to the plain one.
+ *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
@@ -23,10 +26,16 @@ class ParameterHelper
 {
     private static ?array $parameters = null;
 
-    public static function get(string $domain, string $name): ?string
+    public static function get(string $domain, string $name, ?string $languageId = null): ?string
     {
         self::init();
-        $value = self::$parameters[$domain][$name] ?? null;
+        $value = null;
+        if ($languageId !== null) {
+            $value = self::$parameters[$domain][$name . '.' . strtoupper($languageId)] ?? null;
+        }
+        if ($value === null) {
+            $value = self::$parameters[$domain][$name] ?? null;
+        }
         return $value;
     }
 
