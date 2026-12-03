@@ -31,6 +31,9 @@ use Blackcube\Dcore\Services\ElasticMdService;
  *
  * Full mode appends the inlined markdown of the linked content/tag after the node's lines.
  *
+ * The document opens with the parameters PROJECT / NAME and PROJECT / SUMMARY, read in the language of the
+ * root that is served (`NAME.FR`, `SUMMARY.FR`), else in their plain form.
+ *
  * Returns null when no root LlmMenu exists.
  *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
@@ -62,13 +65,15 @@ class LlmsService
     private function generateAll(string $scheme, string $hostname, bool $full, ?string $languageId): ?string
     {
         $content = null;
-        $projectName = ParameterHelper::get('PROJECT', 'NAME');
-        if ($projectName !== null && trim($projectName) !== '') {
-            $root = $this->findRoot($languageId);
-            if ($root !== null) {
+        $root = $this->findRoot($languageId);
+        if ($root !== null) {
+            $rootEntity = $this->linkedEntity($root);
+            $rootLanguageId = $rootEntity !== null ? $rootEntity->getLanguageId() : null;
+            $projectName = ParameterHelper::get('PROJECT', 'NAME', $rootLanguageId);
+            if ($projectName !== null && trim($projectName) !== '') {
                 $lines = ['# ' . trim($projectName)];
 
-                $summary = ParameterHelper::get('PROJECT', 'SUMMARY');
+                $summary = ParameterHelper::get('PROJECT', 'SUMMARY', $rootLanguageId);
                 if ($summary !== null && trim($summary) !== '') {
                     $lines[] = '';
                     $lines[] = '> ' . trim($summary);

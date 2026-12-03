@@ -63,5 +63,5 @@ Columns (`src/Models/BaseContent.php:66-175`): `id`, `name`, `slugId`, `language
 
 - `Host` (`src/Models/BaseHost.php:53-122`): `name`, `active`, `siteName`, `siteAlternateName`, `siteDescription`, `getGlobalXeosQuery()`; `HostHelper::findByHostname(string)` returns the active host with that name, else the generic `id = 1`, in one query (`src/Helpers/HostHelper.php:28-45`).
 - `Language`: string PK (`fr`, `en`), `name`, `isMain()`, `isActive()`.
-- `Parameter` (`src/Models/BaseParameter.php:50-80`): `domain`, `name`, `value`; `ParameterHelper::get(string $domain, string $name): ?string` loads the whole table once per process (`src/Helpers/ParameterHelper.php:26-43`).
+- `Parameter` (`src/Models/BaseParameter.php:50-80`): `domain`, `name`, `value`; `ParameterHelper::get(string $domain, string $name, ?string $languageId = null): ?string` loads the whole table once per process; with a language it reads `<name>.<LANGUAGE ID IN UPPER CASE>` (`SUMMARY.FR`) first and falls back to `<name>` (`src/Helpers/ParameterHelper.php:29-52`).
 - `Menu`: tree, `hostId`, `languageId`, `route` (an element route or null), `queryString`. `LlmMenu` (`src/Models/BaseLlmMenu.php:55-139`): tree, `name`, `description`, `contentId` or `tagId`, `getContentQuery()`, `getTagQuery()`; rendered by `LlmsService` (`xeo.md`).

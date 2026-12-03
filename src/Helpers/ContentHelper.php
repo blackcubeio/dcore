@@ -45,6 +45,7 @@ class ContentHelper
      * control characters and collapse whitespace, in order.
      */
     private const CLEAN_TITLE_RULES = [
+        '/(==|\+\+)(.+?)\1/u'     => '$2',
         '/\[([^\]]+)\]\([^)]+\)/' => '$1',
         '/[`*_~#\[\]>]+/u'        => '',
         '/[\x00-\x1F\x7F]/u'      => ' ',
