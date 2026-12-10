@@ -70,7 +70,7 @@ Composite PK: `(hostId, kind)`.
 |---|---|---|
 | `getHostId()` | `int` | FK to Host |
 | `getName()` | `string` | Descriptive name |
-| `getKind()` | `string` | Config type (e.g. `"Robots"`, `"DefaultXeo"`) |
+| `getKind()` | `string` | Config type: `"Organization"`, `"WebSite"`, `"Robots"` (the `JsonLdKind` enum) or `"Sitemap"` |
 | `isActive()` | `bool` | |
 
 ### Dynamic properties
@@ -158,18 +158,18 @@ Generates JSON-LD arrays (schema.org) for a given Slug.
 $builder->build(int $slugId, string $host): array
 ```
 
-Returns an array of JSON-LD objects. Supported types:
+Returns an array holding one JSON-LD object, `{"@context": "https://schema.org", "@graph": [...]}`, or an empty array when the slug has no active Xeo. Nodes of the graph:
 
 | Type | Source |
 |---|---|
 | Organization | GlobalXeo (kind = Organization) |
 | WebSite | GlobalXeo (kind = WebSite) |
 | Page type (WebPage, Article…) | Xeo `jsonldType` + Hero bloc |
-| FAQ | FAQ blocs attached to Xeo |
+| FAQPage | FAQ blocs attached to Xeo |
 | ImageObject | Image blocs attached to Xeo |
 | VideoObject | Video blocs attached to Xeo |
 
-Host resolution: exact match on hostname, then fallback to `hostId=1`.
+Host resolution: the GlobalXeo of the `hostId` of the slug, then fallback to `hostId=1`. The base URL is the name of that `Host` when `hostId > 1`, the `$host` argument otherwise.
 
 ## JsonLdKind enum
 

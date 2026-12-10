@@ -2,7 +2,7 @@
 
 ## Slug
 
-`Models\Slug` (`src/Models/BaseSlug.php:55-165`): `hostId` (default 1), `path` (no leading slash, e.g. `fr/ia/savoir-faire`), `targetUrl` + `httpCode` for a redirect, `active`; relations `getHostQuery()`, `getXeoQuery()`, `getSitemapQuery()`, `getContentQuery()`, `getTagQuery()`; `getElement(): Content|Tag|null`; `getLink(): Link`: a redirect gives a `Link` to `targetUrl`, otherwise a `Link` on `//{host}/<path>` whose `{host}` is already replaced by the host name when `hostId > 1`.
+`Models\Slug` (`src/Models/BaseSlug.php:55-185`): `hostId` (default 1), `path` (no leading slash, e.g. `fr/ia/savoir-faire`), `targetUrl` + `httpCode` for a redirect, `active`; relations `getHostQuery()`, `getXeoQuery()`, `getSitemapQuery()`, `getContentQuery()`, `getTagQuery()`; `getElement(): Content|Tag|null`; `getLink(): Link`: a redirect gives a `Link` to `targetUrl`, otherwise a `Link` on `//{host}/<path>` whose `{host}` is already replaced by the host name when `hostId > 1`.
 
 ## `Models\Link` (PSR-13, `src/Models/Link.php`)
 

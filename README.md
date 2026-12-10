@@ -61,13 +61,13 @@ Each demo shows how to wire ssr into its framework, how to write handlers with `
 | Raw DB access | 15 models, 8 pivots, tree management, JSON schema validation — from scratch? |
 | **dcore** | None of the above |
 
-**Trees without recursion.** Content, Tag and Menu are tree-structured via [Hazeltree](https://github.com/blackcubeio/hazeltree) — one query, no cache.
+**Trees without recursion.** Content, Tag, Menu and LlmMenu are tree-structured via [Hazeltree](https://github.com/blackcubeio/hazeltree) — one query, no cache.
 
 **Dynamic properties without EAV.** JSON Schema validation, virtual columns, transparent queries via [Elastic](https://github.com/blackcubeio/elastic).
 
 **SEO is built in.** Per-URL metadata (Xeo), global config (GlobalXeo), sitemap.xml, robots.txt — not bolted on after.
 
-**Multilingual by design.** Translation groups link Contents across languages. Not an afterthought.
+**Multilingual by design.** Translation groups link Contents, and Tags, across languages. Not an afterthought.
 
 ## Capabilities per model
 
@@ -119,7 +119,7 @@ Entities extend Models and override `query()` to automatically filter by publish
 
 | Service | Role |
 |---|---|
-| `HandlerDescriptor` | Path → SSR handler resolution. CMS routing entry point. |
+| `HandlerDescriptorFactory` | CMS element → SSR handler resolution: builds the `HandlerDescriptor` (class, mode, data) of a Content or Tag. CMS routing entry point. |
 | `PreviewManager` | Reads preview state (active flag + date simulation) from session. |
 | `HazeltreeSlugGenerator` | Automatic slug generation based on tree position. |
 | `AddonService` | Registry of the add-ons: declared by their params, active when their row exists. Activation plays their migrations, deactivation reverts them. |

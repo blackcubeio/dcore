@@ -73,7 +73,7 @@ Blackcube headless CMS package. Provides models, services and handlers to manage
 
 | Service | Role |
 |---|---|
-| `HandlerDescriptor` | Path → SSR handler resolution. CMS routing entry point. |
+| `HandlerDescriptorFactory` | CMS element → SSR handler resolution: builds the `HandlerDescriptor` (class, mode, data) of a Content or Tag. CMS routing entry point. |
 | `PreviewManager` | Session-based preview mode. Date simulation for pre-publication. |
 | `HazeltreeSlugGenerator` | Automatic slug generation based on tree position. |
 | `JsonLdBuilder` | JSON-LD structured data generation from Xeo + GlobalXeo. |
@@ -101,13 +101,15 @@ Blackcube headless CMS package. Provides models, services and handlers to manage
 
 | Attribute | Target | Role |
 |---|---|---|
-| `#[Exportable]` | Property, Method | Marks a property/method for JSON export. Supports `name`, `format`, `fields`, `property`, `method`, `description`. |
+| `#[Exportable]` | Property, Method, Class (repeatable) | Marks a property/method for JSON export. On the class, it targets an inherited member through `property` or `method`. Supports `name`, `format`, `fields`, `property`, `method`, `description`. |
+| `#[Importable]` | Property, Method, Class (repeatable) | Marks a property/method for JSON import. Supports `name`, `format`, `property`, `method`, `description`. |
+| `#[ResetQueryCacheOnWrite]` | Class | Resets the reusable cache dependency after a write, so a cached Entity re-read in the same request sees it. |
 
 ## Cross-cutting concepts
 
 Each concept is documented in a dedicated file:
 
-- [Tree structure](tree-structure.md) — Parent-child hierarchy (Content, Tag, Menu)
+- [Tree structure](tree-structure.md) — Parent-child hierarchy (Content, Tag, Menu, LlmMenu)
 - [Dynamic properties](dynamic-properties.md) — Flexible JSON Schema (Content, Tag, Bloc, GlobalXeo)
 - [Blocs](blocs.md) — Attaching and ordering blocs (Content, Tag)
 - [Tags](tags.md) — Associating tags (Content)
@@ -115,4 +117,5 @@ Each concept is documented in a dedicated file:
 - [Queries and visibility](queries-visibility.md) — Query scopes, preview, caching, pagination
 - [SEO and metadata](seo-metadata.md) — Xeo, GlobalXeo, sitemap, robots, JSON-LD
 - [Authors](authors.md) — Author management (Content, Tag)
-- [Translations](translations.md) — Translation groups (Content)
+- [Translations](translations.md) — Translation groups (Content, Tag)
+- [Add-ons and upgrades](addons.md) — Add-on registry, activation, database upgrades

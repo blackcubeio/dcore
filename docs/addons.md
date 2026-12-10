@@ -16,13 +16,13 @@ return [
 ];
 ```
 
-The key is the **id** of the add-on (32 characters at most, the primary key of the registry), the value its class, which implements `Blackcube\Dcore\Addons\AddonInterface`:
+The key is the **id** of the add-on (32 characters at most, the primary key of the registry), the value its class, which implements `Blackcube\Dcore\Addons\AddonInterface`, three static methods:
 
 | Method | Role |
 |---|---|
-| `getName(): string` | Name shown to the administrator. |
-| `getPackage(): string` | Composer package name, used to read the installed version. |
-| `getMigrationsNamespace(): ?string` | Namespace of its migrations, `null` when it has no table of its own. |
+| `public static getName(): string` | Name shown to the administrator. |
+| `public static getPackage(): string` | Composer package name, used to read the installed version. |
+| `public static getMigrationsNamespace(): ?string` | Namespace of its migrations, `null` when it has no table of its own. |
 
 The interfaces of the admin (RBAC, sidebar, routes, OAuth2 population) belong to dboard, in `Blackcube\Dboard\Interfaces\`, and are optional. A package that is not an add-on carries them as a **module**, declared in `'blackcube/dboard' => 'modules'`, always on: no migration, no activation, no row in the registry.
 

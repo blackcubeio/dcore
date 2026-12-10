@@ -6,9 +6,9 @@
 |---|---|---|
 | `Models\BaseX` (abstract, extends `Yiisoft\ActiveRecord\ActiveRecord`) | `MagicRelationsTrait`, `MagicPropertiesTrait`, `EventsTrait`, `ModelKindTrait` (+ `LinkTrait` on slugged models), typed protected columns with `getX()` / `setX()` / `isX()`, relation queries `getXxxQuery(): ActiveQueryInterface`, `#[Exportable]` / `#[Importable]` on members | `src/Models/BaseAuthor.php:33-38`, `BaseContent.php:60-315` |
 | `Models\X` | `#[DefaultDateTimeOnInsert(null, 'dateCreate')]`, `#[DefaultDateTimeOnInsert(null, 'dateUpdate')]`, `#[SetDateTimeOnUpdate(null, 'dateUpdate')]`, `#[ResetQueryCacheOnWrite]`; the composite trait of `blackcube/active-record` (`HazeltreeElasticTrait` for Content and Tag, `ElasticTrait` for Bloc and GlobalXeo, `HazeltreeTrait` for Menu and LlmMenu), `ScopedQueryTrait`, `OrderedManagementTrait` / `TagManagementTrait`, `query()`, business methods | `src/Models/Content.php:40-54` |
-| `Entities\X extends Models\X` | `protected ModelKind $modelKind = ModelKind::Entity`, `query()` = `parent::query()->publishable()->cache(ttl: 3600)` | `src/Entities/Content.php:26-35` |
+| `Entities\X extends Models\X` | `protected ModelKind $modelKind = ModelKind::Entity`, `query()` = `parent::query()->publishable()->cache(ttl: 3600)`; `Entities\LlmMenu` caches without `publishable()`, `Entities\Addon` does not override `query()`, `Upgrade` has no Entity | `src/Entities/Content.php:26-35`, `LlmMenu.php:30-34`, `Addon.php:24-27` |
 
-Date attributes are not inherited: each final Model repeats them (`src/Models/Content.php:33-43`). No `MagicComposeActiveRecordTrait`: the composite traits dispatch the magic methods themselves.
+Date attributes are not inherited: each final Model repeats them (`src/Models/Content.php:33-43`), except `ElasticSchema` (`#[ResetQueryCacheOnWrite]` only, `src/Models/ElasticSchema.php:34`) and `Upgrade` (no attribute, `src/Models/Upgrade.php:24`). No `MagicComposeActiveRecordTrait`: the composite traits dispatch the magic methods themselves.
 
 ## Capabilities
 
