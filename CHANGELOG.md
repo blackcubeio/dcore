@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Declares the packages its code uses and used to receive through other dependencies: `yiisoft/session`.
+- Requires `yiisoft/event-dispatcher`, which the models use through `EventsTrait`; it was only a development dependency.
+- No longer requires `yiisoft/log` and `yiisoft/log-target-file`: the code logs through `psr/log` only.
+
 ## [1.1.1] - 2026-12-03
 
 ### Added
