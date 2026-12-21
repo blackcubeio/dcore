@@ -1,10 +1,10 @@
 # Translations — Translation groups
 
-Contents can be linked together as translations of the same content. The link goes through a `TranslationGroup`.
+Contents can be linked together as translations of the same content. The link goes through a translation group: `ContentTranslationGroup` for Contents, `TagTranslationGroup` for Tags, which carry the same API (`linkTranslation()`, `unlinkTranslation()`, `getTranslationsQuery()`). The examples below use Content.
 
 ## Concepts
 
-- A `TranslationGroup` is a container: it groups Contents that are translations of each other.
+- A translation group (`ContentTranslationGroup`) is a container: it groups Contents that are translations of each other.
 - Each Content has a `languageId` (FK to `Language`, e.g. `"fr"`, `"en"`).
 - A group cannot contain two Contents with the same language.
 - The group is created/deleted automatically by the API.

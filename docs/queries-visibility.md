@@ -9,16 +9,18 @@ All models use `ScopableQuery` via `Model::query()`. This query automatically de
 Filters by `active` field. Available if the model has an `active` property.
 
 ```php
-Content::query()->active()->all();       // active
-Content::query()->active(false)->all();  // inactive
+Content::query()->active()->all();               // active
+Content::query()->active(active: false)->all();  // inactive
 ```
+
+Scope parameters are read by name: pass them as **named arguments**. A positional argument is ignored (`active(false)` still filters the active rows, `language('fr')` filters nothing).
 
 ### `language(string $languageId)`
 
 Filters by language. Available if the model has a `languageId` property.
 
 ```php
-Content::query()->language('fr')->all();
+Content::query()->language(languageId: 'fr')->all();
 ```
 
 ### `atDate(string $date)`
@@ -26,7 +28,7 @@ Content::query()->language('fr')->all();
 Sets a reference date for `available()` and `publishable()`. Does NOT filter on its own.
 
 ```php
-Content::query()->atDate('2025-06-15')->available()->all();
+Content::query()->atDate(date: '2025-06-15')->available()->all();
 ```
 
 ## Composed scopes
@@ -45,7 +47,7 @@ Behavior:
 
 ### `publishable(bool $publishable = true)`
 
-Like `available()`, but also checks that **all ancestors** in the tree are active and within their dates. Only available on tree-structured models (Content, Tag, Menu).
+Like `available()`, but also checks that **all ancestors** in the tree are active and within their dates. The ancestor check applies to tree-structured models (Content, Tag, Menu, LlmMenu).
 
 ```php
 Content::query()->publishable()->all();  // self + all ancestors OK
@@ -59,7 +61,7 @@ Scopes combine freely:
 
 ```php
 Content::query()
-    ->language('fr')
+    ->language(languageId: 'fr')
     ->publishable()
     ->roots()            // tree filter
     ->orderBy(['name' => SORT_ASC])
@@ -72,11 +74,7 @@ The `PreviewManager` allows viewing unpublished content.
 
 ### Configuration
 
-```php
-ScopedQuery::setPreviewManager(PreviewManagerInterface $previewManager);
-```
-
-Called at bootstrap. The `PreviewManager` reads preview state (active flag + simulated date) from the session via `PreviewContextInterface`.
+Nothing to call: the `available()` and `publishable()` scopes read `PreviewManagerInterface` from `Blackcube\Injector\Injector` when the container has one. The package DI binds it to `PreviewManager`, so `Injector::init($container)` at bootstrap is enough. The `PreviewManager` reads preview state (active flag + simulated date) from the session via `PreviewContextInterface`.
 
 ### Scope behavior in preview mode
 
@@ -102,17 +100,17 @@ Content::query()->forNode($parent)->children()->publishable()->all();
 
 ## Cache scope
 
-### `cache(int $ttl)`
+### `cache(?int $ttl = null, ?Dependency $dependency = null)`
 
 Enables query-level caching with a per-table dependency.
 
 ```php
-Content::query()->publishable()->cache(3600)->all();
+Content::query()->publishable()->cache(ttl: 3600)->all();
 ```
 
 Cache key: `dcore.{tableName}.{sha1(method:rawSql)}`. Dependency: `QueryCache::forTable($tableName)` — invalidated when `MAX(dateUpdate)` changes on the table.
 
-All Entity classes (in `Entities/`) use `->publishable()->cache(ttl: 3600)` by default. Model classes (in `Models/`) do NOT cache.
+Entity classes (in `Entities/`) use `->publishable()->cache(ttl: 3600)` by default, with two exceptions: `Entities\LlmMenu` caches without `publishable()`, `Entities\Addon` adds neither. Model classes (in `Models/`) do NOT cache.
 
 ## Query factory
 

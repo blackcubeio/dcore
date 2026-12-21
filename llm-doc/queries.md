@@ -8,7 +8,7 @@
 |---|---|
 | `ScopableQuery::create(ActiveRecordInterface|string $modelClass): static` | `new static($modelClass)` + the six dcore scopes (`:64-69`) |
 | `ScopableQuery::createFor(string|ActiveRecordInterface $modelClass): self` | `ElasticHazeltreeQuery` when the model implements `ElasticInterface` and `HazeltreeInterface`, `ElasticQuery` for Elastic only, `HazeltreeQuery` for Hazeltree only, `ScopableQuery` otherwise (`:74-92`) |
-| `Model::query()` (`ScopedQueryTrait`) | `ScopableQuery::create(static::class)` (`src/Traits/ScopedQueryTrait.php:30-33`); `Content`, `Tag`, `Bloc`, `Menu`, `LlmMenu` override it with their subclass (`src/Models/Content.php:51-54`, `Bloc.php:44`, `Menu.php:40`, `LlmMenu.php:40`) |
+| `Model::query()` (`ScopedQueryTrait`) | `ScopableQuery::create(static::class)` (`src/Traits/ScopedQueryTrait.php:30-33`); `Content`, `Tag`, `Bloc`, `Menu`, `LlmMenu`, `GlobalXeo` override it with their subclass (`src/Models/Content.php:51-54`, `Bloc.php:44`, `Menu.php:40`, `LlmMenu.php:40`, `GlobalXeo.php:40-43`) |
 | relation queries | `createRelationQuery()` uses `createFor()` and flags `deferPublishable` on an Entity (`src/Traits/ScopedQueryTrait.php:35-45`) |
 
 Subclasses: `ElasticQuery` (`BaseElasticQueryTrait`, `BuildElasticFormulaeTrait`), `HazeltreeQuery` (`BaseHazeltreeQueryTrait`), `ElasticHazeltreeQuery` (all three). Tree navigation (`roots()`, `forNode()`, `children()`, `parent()`, `siblings()`, `next()`, `previous()`, `includeDescendants()`, `includeAncestors()`, `includeSelf()`, `excludingSelf()`, `excludingDescendants()`, `natural()`, `reverse()`) and Elastic virtual columns come from `blackcube/active-record`: read its llm-doc.
@@ -40,7 +40,7 @@ Reference date: the simulated preview date, else the `atDate()` state, else `NOW
 
 `#[ResetQueryCacheOnWrite]` on every final Model calls `Dependency::resetReusableData()` after insert, update, upsert and delete, so a cached Entity re-read in the same request sees the write (`src/Attributes/ResetQueryCacheOnWrite.php:34-51`). `each()` is never cached; it returns `EmptyDataReader` when yii flags the query for emulated execution (empty `via` pivot), as `one()` / `all()` return `null` / `[]` (`:190-203`). Batch size of `each()`: 100.
 
-Entities: every `Entities\*::query()` is `publishable()->cache(ttl: 3600)`; Models are never cached.
+Entities: `Entities\*::query()` is `publishable()->cache(ttl: 3600)`, except `Entities\LlmMenu` (`cache(ttl: 3600)` only, `src/Entities/LlmMenu.php:30-34`) and `Entities\Addon` (no override, neither scope, `src/Entities/Addon.php:24-27`); Models are never cached.
 
 ## Subqueries
 

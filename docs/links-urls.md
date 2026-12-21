@@ -64,7 +64,7 @@ $link = new Link('', '//{host}/blog/article');  // URI template
 ### Reading
 
 ```php
-$link->getHref(): string        // URL or template
+$link->getHref(): string        // URL; the leading //{host} of a template is removed ('/blog/article')
 $link->isTemplated(): bool      // true if contains {xxx}
 $link->getRels(): array          // e.g. ['canonical']
 $link->getAttributes(): array    // e.g. ['hrefLang' => 'fr']
@@ -134,36 +134,39 @@ $element->toRoute(): string            // e.g. 'dcore-c-42'
 
 ## SsrRouteProviderInterface
 
-Interface for exposing available SSR routes:
+Interface for exposing the SSR routes and their handlers, implemented by `blackcube/ssr`:
 
 ```php
 interface SsrRouteProviderInterface
 {
     public function getAvailableRoutes(): array;
+    public function getHandlerInfo(string $route): ?array;
+    public function getErrorHandlerInfo(int $statusCode): ?array;
+    public function getErrorHandlerInfoByRoute(string $route): ?array;
 }
 ```
 
-## HandlerDescriptor — CMS routing resolution
+## HandlerDescriptorFactory — CMS routing resolution
 
-Entry point for resolving an HTTP path to a handler.
+`HandlerDescriptorFactory` builds the `HandlerDescriptor` of a CMS element. It is a service: it receives the `SsrRouteProviderInterface` in its constructor and its methods are instance methods.
 
 ### Resolution by element
 
 ```php
-HandlerDescriptor::fromElement(Content|Tag $element): ?self
+$handlerDescriptorFactory->fromElement(Content|Tag $element): ?HandlerDescriptor
 ```
 
 Resolution by path (host match, active Slug lookup, CMS element, Type handler) happens upstream in the SSR middleware, which then builds the descriptor from the element.
 
-Special routes (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `{slug}.md`) and redirects are intercepted upstream by the SSR middleware and never reach `HandlerDescriptor`.
+Special routes (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `{slug}.md`) and redirects are intercepted upstream by the SSR middleware and never reach the factory.
 
 ### Resolution by error
 
 ```php
-HandlerDescriptor::fromError(string $route, string $languageId): ?self
+$handlerDescriptorFactory->fromError(string $route, string $languageId): ?HandlerDescriptor
 ```
 
-Looks for a Content/Tag whose Type carries handler `$route`, with `name == $error` or the first one found.
+Looks for the Type that carries handler `$route`, then takes the first active Content (then Tag) of that type in `$languageId`, or in any language when there is none.
 
 ### Reading the result
 
@@ -178,7 +181,7 @@ $descriptor->getData(): array        // lazy-loaded data for injection
 ### Configuration
 
 ```php
-HandlerDescriptor::setRouteLoader(Closure $loader): void
+new HandlerDescriptorFactory(SsrRouteProviderInterface $routeProvider)
 ```
 
-The resolver must return `?array{class, mode, method, expects}` for a given handler identifier. Configured at application bootstrap.
+The route provider returns `?array{class, mode, method, expects}` for a given handler identifier (`getHandlerInfo()`, then `getErrorHandlerInfoByRoute()`). The container autowires the factory once `SsrRouteProviderInterface` is bound, which `blackcube/ssr` does.

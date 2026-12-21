@@ -4,7 +4,7 @@
 
 ## Storage layout
 
-`FileService::buildEntityPath(ActiveRecord $entity): string` (`:127-147`): `<table>/<pk>` for a single key (`contents/42`, `blocs/7`, `xeos/5`), `<table>/<column>s/<value>/…` for a composite key (`globalxeos/hosts/1/kinds/Organization`). Table names are lowercased without `{{%` `}}`.
+`FileService::buildEntityPath(ActiveRecord $entity): string` (`:127-147`): `<table>/<pk>` for a single key (`contents/42`, `blocs/7`, `xeos/5`), `<table>/<segment>/<value>/…` for a composite key, one pair per key column, the segment being the column name without a trailing `Id`, lowercased, plus `s` (`hostId` → `hosts`, `kind` → `kinds`: `globalxeos/hosts/1/kinds/Organization`). Table names are lowercased without `{{%` `}}`.
 
 | File of | Path under the default alias (`@blfs/`) |
 |---|---|

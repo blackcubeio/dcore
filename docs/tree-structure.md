@@ -1,6 +1,6 @@
 # Tree Structure — Parent-child hierarchy
 
-Content, Tag and Menu can be organized as trees.
+Content, Tag, Menu and LlmMenu can be organized as trees.
 
 ## Applicable models
 
@@ -9,6 +9,9 @@ Content, Tag and Menu can be organized as trees.
 | `Content` | `HazeltreeInterface` | unlimited |
 | `Tag` | `HazeltreeInterface` | 2-3 levels |
 | `Menu` | `HazeltreeInterface` | 4 levels |
+| `LlmMenu` | `HazeltreeInterface` | 3 levels (root / category / data) |
+
+The depths are conventions: dcore does not enforce them, the caller checks with `wouldExceedMaxLevel()` (below).
 
 ## Creating a node
 

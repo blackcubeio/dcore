@@ -25,7 +25,7 @@
 | `fqcn()` namespace mapping | private static cache in `ScopedQueryTrait` |
 | Route format `dcore-{type}-{id}` | `private static` regex and template in `Helpers\Element` (`src/Helpers/Element.php:32-38`) |
 | Preview session key | `PreviewManager::SESSION_KEY = '_preview'`, read once |
-| Entity TTL `3600` | literal in every `Entities\*::query()` |
+| Entity TTL `3600` | literal in every `Entities\*::query()` override (`Entities\Addon` has none) |
 | SEO bloc schema names (`Hero`, `FAQ`, `Image`, `Video`) and GlobalXeo kinds (`Organization`, `WebSite`, `Robots`, `Sitemap`) | literals in `JsonLdBuilder`, `RobotsService`, `SitemapService`; `Enums\JsonLdKind` holds three of them |
 | Cascade delete of Content / Tag | the body of `delete()` |
 | Translation rules | `linkTranslation()` / `unlinkTranslation()` bodies |
