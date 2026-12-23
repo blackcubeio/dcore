@@ -43,9 +43,12 @@
         "yiisoft/db": "^2.1",
         "yiisoft/db-migration": "^2.2",
         "yiisoft/db-mysql": "^2.0",
+        "yiisoft/definitions": "^3.4",
         "yiisoft/event-dispatcher": "^1.1",
         "yiisoft/injector": "^1.2",
         "yiisoft/session": "^3.0",
+        "yiisoft/translator": "^3.2",
+        "yiisoft/translator-message-db": "^1.1",
         "yiisoft/yii-console": "^2.4"
     },
     "require-dev": {
