@@ -64,9 +64,9 @@ Each demo shows how to wire ssr into its framework, how to write handlers with `
 | Raw DB access | 15 models, 8 pivots, tree management, JSON schema validation — from scratch? |
 | **dcore** | None of the above |
 
-**Trees without recursion.** Content, Tag, Menu and LlmMenu are tree-structured via [Hazeltree](https://github.com/blackcubeio/hazeltree) — one query, no cache.
+**Trees without recursion.** Content, Tag, Menu and LlmMenu are tree-structured via [Hazeltree](https://github.com/blackcubeio/active-record) (`blackcube/active-record`) — one query, no cache.
 
-**Dynamic properties without EAV.** JSON Schema validation, virtual columns, transparent queries via [Elastic](https://github.com/blackcubeio/elastic).
+**Dynamic properties without EAV.** JSON Schema validation, virtual columns, transparent queries via [Elastic](https://github.com/blackcubeio/active-record) (`blackcube/active-record`).
 
 **SEO is built in.** Per-URL metadata (Xeo), global config (GlobalXeo), sitemap.xml, robots.txt — not bolted on after.
 
