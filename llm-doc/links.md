@@ -2,7 +2,7 @@
 
 ## Slug
 
-`Models\Slug` (`src/Models/BaseSlug.php:55-165`): `hostId` (default 1), `path` (no leading slash, e.g. `fr/ia/savoir-faire`), `targetUrl` + `httpCode` for a redirect, `active`; relations `getHostQuery()`, `getXeoQuery()`, `getSitemapQuery()`, `getContentQuery()`, `getTagQuery()`; `getElement(): Content|Tag|null`; `getLink(): Link`: a redirect gives a `Link` to `targetUrl`, otherwise a `Link` on `//{host}/<path>` whose `{host}` is already replaced by the host name when `hostId > 1`.
+`Models\Slug` (`src/Models/BaseSlug.php:55-185`): `hostId` (default 1), `path` (no leading slash, e.g. `fr/ia/savoir-faire`), `targetUrl` + `httpCode` for a redirect, `active`; relations `getHostQuery()`, `getXeoQuery()`, `getSitemapQuery()`, `getContentQuery()`, `getTagQuery()`; `getElement(): Content|Tag|null`; `getLink(): Link`: a redirect gives a `Link` to `targetUrl`, otherwise a `Link` on `//{host}/<path>` whose `{host}` is already replaced by the host name when `hostId > 1`.
 
 ## `Models\Link` (PSR-13, `src/Models/Link.php`)
 
@@ -43,7 +43,7 @@ Route format `dcore-c-<id>` (content) / `dcore-t-<id>` (tag), regex `/^dcore-(c|
 | `fromError(string $route, string $languageId): ?HandlerDescriptor` | the `Type` with that handler, then the first active Content (then Tag) of that type in the language, else in any language, then `fromElement()` (`:75-104`) |
 | `simple(string $class, string $mode, array $expects = [], ?Closure $dataLoader = null)` | special routes (sitemap, robots, …) |
 
-`HandlerDescriptor` (`src/Services/HandlerDescriptor.php`): `getClass()`, `getMode()` (`construct` / `method`), `getMethod()`, `getExpects()`, `getData()` (lazy, integer-indexed so the Yii injector matches by type). Data built from `expects` (`buildElementData()`, `:110-146`): `Entities\Content::class` / `Entities\Tag::class` (`RuntimeException` on a mismatch), `'Content|Tag'`, `Helpers\Element::class`, `Entities\Slug::class`. `Interfaces\SsrRouteProviderInterface`: `getAvailableRoutes(): array`, `getHandlerInfo(string $route): ?array`, `getErrorHandlerInfo(int $statusCode): ?array`, `getErrorHandlerInfoByRoute(string $route): ?array`, implemented by `blackcube/ssr`. Special routes (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `<path>.md`) and redirects are handled before any descriptor, by the ssr middleware.
+`HandlerDescriptor` (`src/Services/HandlerDescriptor.php`): `getClass()`, `getMode()` (`construct` / `method`), `getMethod()`, `getExpects()`, `getData()` (lazy, integer-indexed so the Yii injector matches by type). Data built from `expects` (`buildElementData()`, `:110-146`): `Entities\Content::class` / `Entities\Tag::class` (`RuntimeException` on a mismatch), `'Content|Tag'`, `Helpers\Element::class`, `Entities\Slug::class`. `Interfaces\SsrRouteProviderInterface`: `getAvailableRoutes(): array`, `getHandlerInfo(string $route): ?array`, `getErrorHandlerInfo(int $statusCode): ?array`, `getErrorHandlerInfoByRoute(string $route): ?array`, implemented by `blackcube/ssr`. Special routes (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `<path>.md`) and redirects are detected by the ssr middleware, which builds their descriptor through `simple()`.
 
 ## Slug generation
 

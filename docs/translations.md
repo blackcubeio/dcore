@@ -1,10 +1,10 @@
 # Translations — Translation groups
 
-Contents can be linked together as translations of the same content. The link goes through a `TranslationGroup`.
+Contents can be linked together as translations of the same content. The link goes through a translation group: `ContentTranslationGroup` for Contents, `TagTranslationGroup` for Tags, which carry the same API (`linkTranslation()`, `unlinkTranslation()`, `getTranslationsQuery()`). The examples below use Content.
 
 ## Concepts
 
-- A `TranslationGroup` is a container: it groups Contents that are translations of each other.
+- A translation group (`ContentTranslationGroup`) is a container: it groups Contents that are translations of each other.
 - Each Content has a `languageId` (FK to `Language`, e.g. `"fr"`, `"en"`).
 - A group cannot contain two Contents with the same language.
 - The group is created/deleted automatically by the API.
@@ -16,7 +16,7 @@ $contentFr->linkTranslation($contentEn);
 ```
 
 Behavior:
-- If neither has a group → creates a `TranslationGroup` and assigns both.
+- If neither has a group → creates a `ContentTranslationGroup` and assigns both.
 - If one already has a group → assigns the other to the same group.
 - If both already have a group → `LogicException`.
 - If the target language already exists in the group → `LogicException`.
@@ -52,7 +52,7 @@ Behavior:
 $content->getTranslationsQuery(): ActiveQueryInterface
 ```
 
-Returns the other Contents in the same `TranslationGroup` (excludes self). If `translationGroupId` is `null`, returns an empty query.
+Returns the other Contents in the same `ContentTranslationGroup` (excludes self). If `translationGroupId` is `null`, returns an empty query.
 
 ```php
 $translations = $content->getTranslationsQuery()->all();
@@ -65,7 +65,7 @@ $english = $content->getTranslationsQuery()
 
 ## Cascade
 
-When a Content is deleted (`delete()`), the `TranslationGroup` is deleted if it becomes empty.
+When a Content is deleted (`delete()`), the `ContentTranslationGroup` is deleted if it becomes empty.
 
 ## Language
 

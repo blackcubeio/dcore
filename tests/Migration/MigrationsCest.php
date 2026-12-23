@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -25,7 +25,7 @@ use Yiisoft\Injector\Injector;
 /**
  * Runs every dcore migration up and down against a real MySQL database.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -60,6 +60,8 @@ class MigrationsCest
         'tags_authors',
         'llmMenus',
         'addons',
+        'yii_source_message',
+        'yii_message',
     ];
 
     private ConnectionInterface $db;
@@ -94,11 +96,11 @@ class MigrationsCest
         }
     }
 
-    public function testDiscoveryFinds26Migrations(MigrationTester $I): void
+    public function testDiscoveryFinds28Migrations(MigrationTester $I): void
     {
         $migrations = $this->service->getNewMigrations();
 
-        $I->assertCount(26, $migrations, 'Should discover 26 migrations');
+        $I->assertCount(28, $migrations, 'Should discover 28 migrations');
     }
 
     public function testAllMigrationsUp(MigrationTester $I): void
@@ -123,6 +125,32 @@ class MigrationsCest
             ])
             ->count();
         $I->assertEquals(1, $count, 'Wildcard host (id=1, name=*) should exist');
+
+        $sourceCount = (new Query($this->db))
+            ->from('yii_source_message')
+            ->andWhere([
+                'category' => 'dcore-schemas',
+            ])
+            ->count();
+        $I->assertEquals(170, $sourceCount, 'The 170 keys of the built-in schemas should be seeded');
+
+        $leftTranslation = (new Query($this->db))
+            ->select([
+                'm.translation',
+            ])
+            ->from([
+                's' => 'yii_source_message',
+            ])
+            ->innerJoin([
+                'm' => 'yii_message',
+            ], 'm.id = s.id')
+            ->andWhere([
+                's.category' => 'dcore-schemas',
+                's.message_id' => 'Left',
+                'm.locale' => 'fr',
+            ])
+            ->scalar();
+        $I->assertEquals('Gauche', $leftTranslation, 'Left should be translated Gauche in fr');
     }
 
     public function testAllMigrationsUpDown(MigrationTester $I): void

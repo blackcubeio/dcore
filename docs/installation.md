@@ -39,15 +39,22 @@ The application registers the migration namespace in its own params:
 ],
 ```
 
-Run migrations to create the 26 CMS tables:
+Run migrations to create the 26 CMS tables and the 2 translation tables (`yii_source_message`, `yii_message`):
 
 ```bash
-./yii migrate/up
+./yii migrate:up
 ```
 
 On an existing base, apply the upgrades the installed packages declare before the migrations (see [Add-ons and upgrades](addons.md)):
 
 ```bash
 ./yii upgrade
-./yii migrate/up
+./yii migrate:up
 ```
+
+## Translations
+
+The translation tables are read by `yiisoft/translator-message-db`; each package seeds its own categories in them.
+dcore seeds `dcore-schemas`: the labels, hints and option titles of the built-in schemas, from
+`src/i18n/schemas/<locale>.php` (de, en, es, fr, it, pt). Its config declares the category to the translator, read
+from the database through `Yiisoft\Translator\Message\Db\MessageSource`, which the application configures.
