@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -20,7 +20,7 @@ use Yiisoft\Db\Schema\Column\ColumnBuilder;
  * XEO Level 1 — site-wide configuration per host.
  * PK composite (hostId, kind) — one globalXeo per host+kind.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */

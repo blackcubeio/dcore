@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -18,7 +18,7 @@ use Blackcube\Dcore\Tests\Support\ModelsTester;
  * Tests for ScopedQuery scopes on Tag: active(), available(), atDate(), publishable().
  * Note: Tag has no dateStart/dateEnd, so date-related tests are adapted.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */

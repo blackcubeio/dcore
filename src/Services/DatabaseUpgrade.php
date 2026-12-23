@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -24,7 +24,7 @@ use Yiisoft\Injector\Injector;
  * ('blackcube/dcore' => 'upgrades' => [class]) and keeps the applied ones in the upgrades table.
  * The service creates the table itself when it is missing: `upgrade` runs before `migrate:up`.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
