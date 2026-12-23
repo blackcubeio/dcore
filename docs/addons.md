@@ -131,7 +131,7 @@ Collects the upgrades of every module, prints `ok` for each one recorded in the 
 ```bash
 composer update
 ./yii upgrade
-./yii migrate/up
+./yii migrate:up
 ```
 
 If `migrate:up` runs first on a base whose migrations were renamed, the first renamed migration is played again and stops on an existing table, nothing is applied: run `upgrade`, then `migrate:up` again.

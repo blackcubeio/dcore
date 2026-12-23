@@ -158,7 +158,11 @@ $handlerDescriptorFactory->fromElement(Content|Tag $element): ?HandlerDescriptor
 
 Resolution by path (host match, active Slug lookup, CMS element, Type handler) happens upstream in the SSR middleware, which then builds the descriptor from the element.
 
-Special routes (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `{slug}.md`) and redirects are intercepted upstream by the SSR middleware and never reach the factory.
+Special routes (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `{slug}.md`) and redirects are detected upstream by the SSR middleware, which builds their descriptor with:
+
+```php
+$handlerDescriptorFactory->simple(string $class, string $mode, array $expects = [], ?Closure $dataLoader = null): HandlerDescriptor
+```
 
 ### Resolution by error
 

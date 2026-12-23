@@ -5,10 +5,12 @@
 
 dcore is the data layer of Blackcube CMS — models, trees, dynamic properties, SEO, translations. **JSON Schema + virtual columns, no EAV.** Your data stays yours: your own tables, your server, your backups.
 
-It is consumed by two packages on top:
+It is consumed by four packages on top:
 
 - **[blackcube/dboard](https://github.com/blackcubeio/dboard)** — admin backoffice (content editing, CRUD)
 - **[blackcube/ssr](https://github.com/blackcubeio/ssr)** — public front (routing, SEO, handlers)
+- **[blackcube/mcp](https://github.com/blackcubeio/mcp)** — MCP server for the admin data layer
+- **[blackcube/graphql](https://github.com/blackcubeio/graphql)** — read-only GraphQL API
 
 You do not consume dcore directly. Pick dboard for admin, ssr for front, or both.
 
@@ -32,6 +34,7 @@ You do not consume dcore directly. Pick dboard for admin, ssr for front, or both
 
 ## Requirements
 
+- PHP 8.2+
 - Relational DB with JSON support
 
 ## Installation
@@ -89,7 +92,7 @@ dcore provides two namespaces for each model:
 | `Blackcube\Dcore\Models\Content` | none | Admin, backoffice |
 | `Blackcube\Dcore\Entities\Content` | `->publishable()` | Frontend, public rendering |
 
-Entities extend Models and override `query()` to automatically filter by publishable status (active + dates + ancestors). Use Models when you need full access, Entities when you render for visitors.
+Entities extend Models and override `query()` to automatically filter by publishable status (active + dates + ancestors), except `LlmMenu`, cached without `publishable()`, and `Addon`, which does not override `query()`. Use Models when you need full access, Entities when you render for visitors.
 
 ## Architecture
 

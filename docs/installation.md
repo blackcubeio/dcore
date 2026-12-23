@@ -42,14 +42,14 @@ The application registers the migration namespace in its own params:
 Run migrations to create the 26 CMS tables and the 2 translation tables (`yii_source_message`, `yii_message`):
 
 ```bash
-./yii migrate/up
+./yii migrate:up
 ```
 
 On an existing base, apply the upgrades the installed packages declare before the migrations (see [Add-ons and upgrades](addons.md)):
 
 ```bash
 ./yii upgrade
-./yii migrate/up
+./yii migrate:up
 ```
 
 ## Translations

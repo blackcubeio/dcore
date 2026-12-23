@@ -14,7 +14,7 @@ Declared = available. Active = a row in the `addons` table (`id`, `version`, `da
 
 ## `Services\AddonService` (`src/Services/AddonService.php`)
 
-Built by the DI with the `addons` list of the params (`config/common/di.php:29-34`). The registry is read on each call.
+Built by the DI with the `addons` list of the params (`config/common/di.php:33-38`). The registry is read on each call.
 
 | Method | Behaviour |
 |---|---|
@@ -43,7 +43,7 @@ Class names are `M` + 12 digits; the first digit is the module type: `0` dcore, 
 
 A change of the base that is not a migration. Declared under `'blackcube/dcore' => ['upgrades' => [<class>, …]]`; the class implements `Interfaces\UpgradeInterface`, one method `apply(): void`, idempotent (`src/Interfaces/UpgradeInterface.php:21-27`).
 
-`Services\DatabaseUpgrade` (`src/Services/DatabaseUpgrade.php`), built by the DI with the `upgrades` list (`config/common/di.php:35-40`): history in the `upgrades` table (`name` string 180 primary key = the class, `applyTime` integer), model `Models\Upgrade` (no Entity, no date attributes, no `#[ResetQueryCacheOnWrite]`). The service creates the table itself when it is missing (`checkTable()`, `:113-127`).
+`Services\DatabaseUpgrade` (`src/Services/DatabaseUpgrade.php`), built by the DI with the `upgrades` list (`config/common/di.php:39-44`): history in the `upgrades` table (`name` string 180 primary key = the class, `applyTime` integer), model `Models\Upgrade` (no Entity, no date attributes, no `#[ResetQueryCacheOnWrite]`). The service creates the table itself when it is missing (`checkTable()`, `:113-127`).
 
 | Method | Behaviour |
 |---|---|

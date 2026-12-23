@@ -16,7 +16,7 @@ $contentFr->linkTranslation($contentEn);
 ```
 
 Behavior:
-- If neither has a group → creates a `TranslationGroup` and assigns both.
+- If neither has a group → creates a `ContentTranslationGroup` and assigns both.
 - If one already has a group → assigns the other to the same group.
 - If both already have a group → `LogicException`.
 - If the target language already exists in the group → `LogicException`.
@@ -52,7 +52,7 @@ Behavior:
 $content->getTranslationsQuery(): ActiveQueryInterface
 ```
 
-Returns the other Contents in the same `TranslationGroup` (excludes self). If `translationGroupId` is `null`, returns an empty query.
+Returns the other Contents in the same `ContentTranslationGroup` (excludes self). If `translationGroupId` is `null`, returns an empty query.
 
 ```php
 $translations = $content->getTranslationsQuery()->all();
@@ -65,7 +65,7 @@ $english = $content->getTranslationsQuery()
 
 ## Cascade
 
-When a Content is deleted (`delete()`), the `TranslationGroup` is deleted if it becomes empty.
+When a Content is deleted (`delete()`), the `ContentTranslationGroup` is deleted if it becomes empty.
 
 ## Language
 

@@ -111,7 +111,7 @@ $content->protectElastic(false);
 $mapping = new SchemaSchema();
 $mapping->setRegularElasticSchemaId($pageSchema->getId());
 $mapping->setXeoElasticSchemaId($xeoSchema->getId());
-$mapping->setMapping('{"title":"seoTitle"}'); // optional
+$mapping->setMapping('{"mapping":{"title":"seoTitle"}}'); // optional
 $mapping->save();
 ```
 

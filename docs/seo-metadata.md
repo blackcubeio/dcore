@@ -137,7 +137,7 @@ $xeo = Xeo::from(int|Content|Tag $slugIdOrElement): ?Xeo
 
 When the Slug points to a `Content` with a `languageId`, `Xeo` populates:
 - `$language` — the content's language code (e.g. `"fr"`, `"en"`)
-- `$alternates` — the current page plus all translations from the same `TranslationGroup`, each with its language code and `Link`
+- `$alternates` — the current page plus all translations from the same `ContentTranslationGroup`, each with its language code and `Link`
 
 These are populated **independently of the Xeo model** — a page can have language/hreflang data without having SEO metadata configured. `Xeo::from($slugId)` returns a `Xeo` instance whenever the Slug exists, even if no active Xeo model is attached.
 
