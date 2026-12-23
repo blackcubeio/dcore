@@ -4,9 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `M000000000026CreateTranslations` creates the translation tables `yii_source_message` and `yii_message`, read by
+  `yiisoft/translator-message-db`; each package seeds its own categories in them.
+- `M000000000027SeedSchemaTranslations` seeds the `dcore-schemas` category from `src/i18n/schemas/<locale>.php`: the
+  labels, hints and option titles of the built-in schemas. The config declares `translation.dcore-schemas` to the
+  translator.
+
 ### Changed
 
 - Declares the packages its code uses and used to receive through other dependencies: `yiisoft/session`.
+- Requires `yiisoft/definitions`, `yiisoft/translator` and `yiisoft/translator-message-db`, for the `dcore-schemas`
+  category.
 - Requires `yiisoft/event-dispatcher`, which the models use through `EventsTrait`; it was only a development dependency.
 - No longer requires `yiisoft/log` and `yiisoft/log-target-file`: the code logs through `psr/log` only.
 

@@ -17,7 +17,11 @@ use Blackcube\Dcore\Services\DatabaseUpgrade;
 use Blackcube\Dcore\Services\HazeltreeSlugGenerator;
 use Blackcube\Dcore\Services\JsonLdBuilder;
 use Blackcube\Dcore\Services\PreviewContext;
+use Blackcube\Dcore\Migrations\M000000000027SeedSchemaTranslations;
 use Blackcube\Dcore\Services\PreviewManager;
+use Yiisoft\Definitions\DynamicReference;
+use Yiisoft\Translator\CategorySource;
+use Yiisoft\Translator\Message\Db\MessageSource;
 
 /** @var array $params */
 
@@ -36,6 +40,16 @@ return [
         'class' => DatabaseUpgrade::class,
         '__construct()' => [
             'upgrades' => $params['blackcube/dcore']['upgrades'] ?? [],
+        ],
+    ],
+    'translation.dcore-schemas' => [
+        'class' => CategorySource::class,
+        '__construct()' => [
+            'name' => M000000000027SeedSchemaTranslations::CATEGORY,
+            'reader' => DynamicReference::to(MessageSource::class),
+        ],
+        'tags' => [
+            'translation.categorySource',
         ],
     ],
 ];
