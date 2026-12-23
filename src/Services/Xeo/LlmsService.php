@@ -29,6 +29,9 @@ use Blackcube\Dcore\Services\ElasticMdService;
  *     - [<node.name>](<slug.md>)                       (link only)
  *     > <description>                                  (when description is set)
  *
+ * A node linked to a content/tag that its query does not return (not published) or that has no active slug is left
+ * out, with its descendants. A node linked to nothing is a heading.
+ *
  * Full mode appends the inlined markdown of the linked content/tag after the node's lines.
  *
  * The document opens with the parameters PROJECT / NAME and PROJECT / SUMMARY, read in the language of the
@@ -130,15 +133,27 @@ class LlmsService
             ->includeSelf()
             ->natural();
 
+        $hiddenPath = null;
         /** @var LlmMenu $node */
         foreach ($treeQuery->each() as $node) {
-            $nodeLines = $this->renderNode($node, $scheme, $hostname, $full);
-            if (empty($nodeLines) === false) {
-                if (empty($lines) === false && ($full === true || str_starts_with($nodeLines[0], '#') === true)) {
-                    $lines[] = '';
-                }
-                foreach ($nodeLines as $line) {
-                    $lines[] = $line;
+            $nodePath = $node->getPath();
+            if ($hiddenPath === null || str_starts_with($nodePath, $hiddenPath . '.') === false) {
+                $hiddenPath = null;
+                $entity = $this->linkedEntity($node);
+                $linkUrl = $entity !== null ? $this->buildSlugUrl($entity, $scheme, $hostname) : null;
+                $linked = $node->getContentId() !== null || $node->getTagId() !== null;
+                if ($linked === true && $linkUrl === null) {
+                    $hiddenPath = $nodePath;
+                } else {
+                    $nodeLines = $this->renderNode($node, $entity, $linkUrl, $scheme, $hostname, $full);
+                    if (empty($nodeLines) === false) {
+                        if (empty($lines) === false && ($full === true || str_starts_with($nodeLines[0], '#') === true)) {
+                            $lines[] = '';
+                        }
+                        foreach ($nodeLines as $line) {
+                            $lines[] = $line;
+                        }
+                    }
                 }
             }
         }
@@ -150,12 +165,10 @@ class LlmsService
     /**
      * @return string[]
      */
-    private function renderNode(LlmMenu $node, string $scheme, string $hostname, bool $full): array
+    private function renderNode(LlmMenu $node, ?object $entity, ?string $linkUrl, string $scheme, string $hostname, bool $full): array
     {
         $lines = [];
 
-        $entity = $this->linkedEntity($node);
-        $linkUrl = $entity !== null ? $this->buildSlugUrl($entity, $scheme, $hostname) : null;
         $level = $node->getLevel();
 
         if ($level === 2) {

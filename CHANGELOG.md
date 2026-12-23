@@ -22,6 +22,11 @@ All notable changes to this project will be documented in this file.
 - Requires `yiisoft/event-dispatcher`, which the models use through `EventsTrait`; it was only a development dependency.
 - No longer requires `yiisoft/log` and `yiisoft/log-target-file`: the code logs through `psr/log` only.
 
+### Fixed
+
+- `LlmsService` leaves out of `llms.txt` and `llms-full.txt` a menu node whose content or tag is not published, with
+  its descendants: the node wrote its section heading with nothing under it.
+
 ## [1.1.1] - 2026-12-03
 
 ### Added
