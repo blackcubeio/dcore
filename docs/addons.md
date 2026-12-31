@@ -123,15 +123,15 @@ Only the old names still present in the history are replaced, oldest first, thro
 ### The `upgrade` command
 
 ```bash
-./yii upgrade
+php yii.php upgrade
 ```
 
 Collects the upgrades of every module, prints `ok` for each one recorded in the `upgrades` table, applies and records the others. Sequence on an existing base after a package update:
 
 ```bash
 composer update
-./yii upgrade
-./yii migrate:up
+php yii.php upgrade
+php yii.php migrate:up
 ```
 
 If `migrate:up` runs first on a base whose migrations were renamed, the first renamed migration is played again and stops on an existing table, nothing is applied: run `upgrade`, then `migrate:up` again.
