@@ -17,25 +17,23 @@ You do not consume dcore directly. Pick dboard for admin, ssr for front, or both
 ## Where dcore sits
 
 ```
-┌────────────────────────┐    ┌────────────────────────┐
-│ dboard                 │    │ ssr                    │
-│ admin backoffice       │    │ public front           │
-│ (editing, CRUD)        │    │ (routing, SEO, handlers)│
-└──────────┬─────────────┘    └───────────┬────────────┘
-           │                              │
-           └──────────────┬───────────────┘
-                          ↓
-                    ┌──────────┐
-                    │  dcore   │  ← data layer
-                    └──────────┘
-                          ↓
-                         DB
+┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
+│ dboard           │  │ ssr              │  │ graphql          │  │ mcp              │
+│ admin panel      │  │ public front     │  │ read-only API    │  │ MCP server       │
+└─────────┬────────┘  └─────────┬────────┘  └─────────┬────────┘  └─────────┬────────┘
+          └─────────────────────┴──────────┬──────────┴─────────────────────┘
+                                           ↓
+                                     ┌──────────┐
+                                     │  dcore   │  ← data layer
+                                     └──────────┘
+                                           ↓
+                                          DB
 ```
 
 ## Requirements
 
 - PHP 8.2+
-- Relational DB with JSON support
+- MySQL or MariaDB
 
 ## Installation
 
@@ -45,30 +43,25 @@ composer require blackcube/dcore
 
 ## Getting started
 
-dcore is not used alone. Start with a demo app:
+dcore is not used alone. Start with a starter:
 
-| Framework | Demo repo |
+| Framework | Starter |
 |---|---|
-| Yii3 | [blackcube/yii-app](https://github.com/blackcubeio/yii-app) |
-| Slim | [blackcube/slim-app](https://github.com/blackcubeio/slim-app) |
-| Laravel | [blackcube/laravel-app](https://github.com/blackcubeio/laravel-app) |
+| Yii3 | [blackcubeio/starter](https://github.com/blackcubeio/starter) |
+| Slim | [blackcubeio/slim-starter](https://github.com/blackcubeio/slim-starter) |
+| Laravel | [blackcubeio/laravel-starter](https://github.com/blackcubeio/laravel-starter) |
 
-Each demo shows how to wire ssr into its framework, how to write handlers with `#[RoutingHandler]`, and how to consume dcore data.
+Each starter shows how to wire ssr into its framework, how to write handlers with `#[RoutingHandler]`, and how to consume dcore data.
+
+The same starter exists for [NestJS](https://github.com/blackcubeio/nestjs-starter) and [Rust](https://github.com/blackcubeio/rust-starter), on the ports of dcore listed under [Related packages](#related-packages).
 
 ## Why dcore?
-
-| Approach | Problem |
-|----------|---------|
-| Full-stack CMS | Monolith. You want a page? Take the whole engine. |
-| Headless CMS (SaaS) | Vendor lock-in. Your data lives elsewhere. |
-| Raw DB access | 15 models, 8 pivots, tree management, JSON schema validation — from scratch? |
-| **dcore** | None of the above |
 
 **Trees without recursion.** Content, Tag, Menu and LlmMenu are tree-structured via [Hazeltree](https://github.com/blackcubeio/active-record) (`blackcube/active-record`) — one query, no cache.
 
 **Dynamic properties without EAV.** JSON Schema validation, virtual columns, transparent queries via [Elastic](https://github.com/blackcubeio/active-record) (`blackcube/active-record`).
 
-**SEO is built in.** Per-URL metadata (Xeo), global config (GlobalXeo), sitemap.xml, robots.txt — not bolted on after.
+**SEO is built in.** Per-URL metadata (Xeo), global config (GlobalXeo), JSON-LD, sitemap.xml, robots.txt, llms.txt, llms-full.txt and a Markdown version of each content and tag — not bolted on after.
 
 **Multilingual by design.** Translation groups link Contents, and Tags, across languages. Not an afterthought.
 
@@ -132,12 +125,20 @@ Entities extend Models and override `query()` to automatically filter by publish
 
 An add-on is a Composer package that declares itself in its params under `'blackcube/dcore' => ['addons' => [id => class]]`; dboard shows it and activates it, dcore plays its migrations and keeps the active ones in the `addons` table. A module declares its database upgrades under `'blackcube/dcore' => ['upgrades' => [class]]`; the `upgrade` command applies the pending ones before `migrate:up`. See [Add-ons and upgrades](docs/addons.md).
 
+## Related packages
+
+| Package | |
+|---|---|
+| [`@blackcube/dcore`](https://www.npmjs.com/package/@blackcube/dcore) ([GitHub](https://github.com/blackcubeio/nodejs-dcore)) | the port for Node |
+| [`blackcube-dcore`](https://crates.io/crates/blackcube-dcore) ([GitHub](https://github.com/blackcubeio/rust-dcore)) | the port for Rust |
+
 ## Documentation
 
 Detailed documentation:
 
 - [API overview](docs/index.md)
 - [Add-ons and upgrades](docs/addons.md)
+- [llm-doc/](llm-doc/index.md) for LLMs
 
 ## License
 
