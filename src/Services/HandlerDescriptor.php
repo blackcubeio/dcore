@@ -31,6 +31,7 @@ class HandlerDescriptor
         private readonly ?string $method = null,
         private readonly array $expects = [],
         private readonly ?Closure $dataLoader = null,
+        private readonly bool $noLanguage = false,
     ) {}
 
     public function getClass(): string
@@ -51,6 +52,14 @@ class HandlerDescriptor
     public function getExpects(): array
     {
         return $this->expects;
+    }
+
+    /**
+     * Whether the Type of the element asks that its language is not forced on the request.
+     */
+    public function isNoLanguage(): bool
+    {
+        return $this->noLanguage;
     }
 
     /**
