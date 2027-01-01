@@ -96,11 +96,11 @@ class MigrationsCest
         }
     }
 
-    public function testDiscoveryFinds28Migrations(MigrationTester $I): void
+    public function testDiscoveryFinds29Migrations(MigrationTester $I): void
     {
         $migrations = $this->service->getNewMigrations();
 
-        $I->assertCount(28, $migrations, 'Should discover 28 migrations');
+        $I->assertCount(29, $migrations, 'Should discover 29 migrations');
     }
 
     public function testAllMigrationsUp(MigrationTester $I): void
@@ -116,6 +116,10 @@ class MigrationsCest
             $schema = $this->db->getTableSchema($table, true);
             $I->assertNotNull($schema, 'Table \'' . $table . '\' should exist after up');
         }
+
+        $noLanguageColumn = $this->db->getTableSchema('types', true)->getColumn('noLanguage');
+        $I->assertNotNull($noLanguageColumn, 'Column types.noLanguage should exist after up');
+        $I->assertTrue($noLanguageColumn->isNotNull(), 'Column types.noLanguage should be not null');
 
         $count = (new Query($this->db))
             ->from('hosts')

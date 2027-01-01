@@ -51,7 +51,8 @@ class HandlerDescriptorFactory
     public function fromElement(Content|Tag $element): ?HandlerDescriptor
     {
         $descriptor = null;
-        $route = $element->getTypeQuery()->one()?->getHandler();
+        $type = $element->getTypeQuery()->one();
+        $route = $type?->getHandler();
         if ($route !== null) {
             $info = $this->routeProvider->getHandlerInfo($route)
                 ?? $this->routeProvider->getErrorHandlerInfoByRoute($route);
@@ -62,6 +63,7 @@ class HandlerDescriptorFactory
                     $info['method'] ?? null,
                     $info['expects'] ?? [],
                     fn() => $this->buildElementData($element, $info['expects'] ?? []),
+                    $type->isNoLanguage(),
                 );
             }
         }
