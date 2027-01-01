@@ -3,7 +3,7 @@
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
 [![Packagist Version](https://img.shields.io/packagist/v/blackcube/dcore.svg)](https://packagist.org/packages/blackcube/dcore)
 
-dcore is the data layer of Blackcube CMS — models, trees, dynamic properties, SEO, translations. **JSON Schema + virtual columns, no EAV.** Your data stays yours: your own tables, your server, your backups.
+dcore is the data layer of Blackcube CMS — models, trees, dynamic properties, SEO, translations. **Dynamic properties are described by JSON Schema and stored in one JSON column of the row: no EAV.** The database is your own: your server, your backups.
 
 It is consumed by four packages on top:
 
@@ -59,7 +59,7 @@ The same starter exists for [NestJS](https://github.com/blackcubeio/nestjs-start
 
 **Trees without recursion.** Content, Tag, Menu and LlmMenu are tree-structured via [Hazeltree](https://github.com/blackcubeio/active-record) (`blackcube/active-record`) — one query, no cache.
 
-**Dynamic properties without EAV.** JSON Schema validation, virtual columns, transparent queries via [Elastic](https://github.com/blackcubeio/active-record) (`blackcube/active-record`).
+**Dynamic properties without EAV.** A JSON Schema describes and validates them, one JSON column of the row (`_extras`) stores them, and they are read, written and queried by name via [Elastic](https://github.com/blackcubeio/active-record) (`blackcube/active-record`).
 
 **SEO is built in.** Per-URL metadata (Xeo), global config (GlobalXeo), JSON-LD, sitemap.xml, robots.txt, llms.txt, llms-full.txt and a Markdown version of each content and tag — not bolted on after.
 
