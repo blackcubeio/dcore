@@ -36,6 +36,7 @@ class TypeCest
         $I->assertNotNull($type->getId());
         $I->assertTrue($type->isContentAllowed());
         $I->assertTrue($type->isTagAllowed());
+        $I->assertFalse($type->isNoLanguage());
         $I->assertNotNull($type->getDateCreate());
     }
 
@@ -52,6 +53,19 @@ class TypeCest
         $I->assertFalse($type->isContentAllowed());
         $I->assertFalse($type->isTagAllowed());
         $I->assertNotNull($type->getDateUpdate());
+    }
+
+    public function testNoLanguage(ModelsTester $I): void
+    {
+        $type = new Type();
+        $type->setName('language redirection');
+        $type->setNoLanguage(true);
+        $type->save();
+
+        $storedType = Type::query()->andWhere([
+            'id' => $type->getId(),
+        ])->one();
+        $I->assertTrue($storedType->isNoLanguage());
     }
 
     public function testDelete(ModelsTester $I): void

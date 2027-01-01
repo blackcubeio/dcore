@@ -43,6 +43,7 @@ abstract class BaseType extends ActiveRecord
     protected ?string $handler = null;
     protected bool $contentAllowed = true;
     protected bool $tagAllowed = true;
+    protected bool $noLanguage = false;
     protected ?DateTimeImmutable $dateCreate = null;
     protected ?DateTimeImmutable $dateUpdate = null;
 
@@ -103,6 +104,18 @@ abstract class BaseType extends ActiveRecord
     public function setTagAllowed(bool $tagAllowed): void
     {
         $this->tagAllowed = $tagAllowed;
+    }
+
+    #[Exportable(description: 'Whether the language of an element of this type is left out of the request.')]
+    public function isNoLanguage(): bool
+    {
+        return $this->noLanguage;
+    }
+
+    #[Importable(name: 'noLanguage')]
+    public function setNoLanguage(bool $noLanguage): void
+    {
+        $this->noLanguage = $noLanguage;
     }
 
     public function getDateCreate(): ?DateTimeImmutable

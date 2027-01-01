@@ -106,6 +106,7 @@ A `Type` associates an SSR handler with a content/tag.
 | `getHandler()` | `?string` | SSR handler identifier |
 | `isContentAllowed()` | `bool` | Allowed for Content |
 | `isTagAllowed()` | `bool` | Allowed for Tag |
+| `isNoLanguage()` | `bool` | The language of an element of this type is not forced on the request (default `false`) |
 | `getElasticSchemasQuery()` | `ActiveQueryInterface` | Allowed bloc schemas |
 
 ## Element helper — Route resolution
