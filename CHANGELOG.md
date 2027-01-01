@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2027-01-01
+
+### Added
+
+- `M000000000028UpdateTypes` adds the `noLanguage` column to `types`, false by default: the language of an element of
+  the type is not forced on the request. `Type::isNoLanguage()` and `Type::setNoLanguage()` read and write it.
+- `HandlerDescriptor::isNoLanguage()`: what the type of the element says of it, carried by `HandlerDescriptorFactory`;
+  false for a descriptor without a type.
+
 ## [2.0.0] - 2026-12-23
 
 ### Added
